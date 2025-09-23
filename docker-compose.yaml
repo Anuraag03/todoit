@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:15
+    container_name: todoit-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: todoit
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data       # named volume
+      - ./db-init:/docker-entrypoint-initdb.d # bind mount for init.sql
+
+  backend:
+    build:
+      context: ./server
+    container_name: todoit-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      PG_USER: postgres
+      PG_PASSWORD: secret
+      PG_HOST: db
+      PG_PORT: 5432
+      PG_DATABASE: todoit
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./client
+    container_name: todoit-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
