@@ -10,20 +10,19 @@ const TaskBar = ({ task, deleteTask, toggleComplete }) => {
           onChange={toggleComplete}
           className="mr-4"
         />
-        <p
-          className={`flex-grow ${task.completed ? "line-through text-gray-400" : ""}`}
-        >
+        <p className={`flex-grow ${task.completed ? "line-through text-gray-400" : ""}`}>
           {task.text}
         </p>
       </div>
       <button
         onClick={deleteTask}
-        className="bg-red-500 text-white px-4 py-2 rounded cursor-pointer hover:bg-red-600"
+        className="bg-red-500 text-white cursor-pointer px-4 py-2 rounded hover:bg-red-600"
       >
         Delete
       </button>
     </div>
   );
 };
+
 
 export default TaskBar;
